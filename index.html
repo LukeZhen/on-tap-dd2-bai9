@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập Bài 9 · Đương Đại 2</title>
+<style>
+:root{
+  --ink:#1f2a37; --ink2:#4b5563; --mute:#8a94a3; --line:#e6e8ec; --bg:#f6f4ef; --card:#ffffff;
+  --brand:#8c2f39; --brand2:#b4505a; --brandSoft:#f6e9ea; --gold:#b98a3e;
+  --ok:#2f7d4f; --okSoft:#e7f3ec; --bad:#b4372f; --badSoft:#fbeceb; --warn:#a66a00;
+  --r:14px; --shadow:0 1px 2px rgba(16,24,40,.05),0 4px 16px rgba(16,24,40,.06);
+  --zh:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+.zh{font-family:var(--zh)}
+button{font:inherit;cursor:pointer}
+input,textarea{font:inherit;color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header.top{background:var(--brand);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+header.top .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.logo{width:36px;height:36px;border-radius:9px;background:#fff;color:var(--brand);display:grid;place-items:center;font:700 20px var(--zh)}
+.ttl{line-height:1.2}
+.ttl b{display:block;font-size:15px;letter-spacing:.2px}
+.ttl span{font-size:12.5px;opacity:.8}
+.sp{flex:1}
+.timer{font-variant-numeric:tabular-nums;font-size:14px;background:rgba(255,255,255,.14);padding:5px 11px;border-radius:999px}
+nav.tabs{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:60px;z-index:19}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{border:0;background:none;padding:13px 12px 11px;color:var(--ink2);font-size:14px;white-space:nowrap;border-bottom:3px solid transparent}
+nav.tabs button.on{color:var(--brand);border-color:var(--brand);font-weight:600}
+nav.tabs button small{display:inline-block;margin-left:6px;font-size:11.5px;color:var(--mute);font-weight:400}
+nav.tabs button.full small{color:var(--ok)}
+main{padding:26px 0 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 24px;margin-bottom:16px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:-.2px}
+h2{font-size:20px;margin:0 0 4px}
+h3{font-size:16px;margin:0 0 8px}
+.lead{color:var(--ink2);margin:0}
+.hero{background:linear-gradient(135deg,#fff 0%,#fbf7f2 100%);position:relative;overflow:hidden}
+.hero:after{content:"城";position:absolute;right:-10px;bottom:-60px;font:700 220px/1 var(--zh);color:var(--brandSoft);z-index:0}
+.hero>*{position:relative;z-index:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.chip{background:var(--brandSoft);color:var(--brand);font-size:13px;padding:4px 10px;border-radius:999px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:14px;font-weight:600}
+.field input{border:1px solid #d5d9df;border-radius:10px;padding:11px 13px;background:#fff;outline:none}
+.field input:focus,textarea:focus{border-color:var(--brand2);box-shadow:0 0 0 3px var(--brandSoft)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ul.rules{margin:8px 0 0;padding-left:20px;color:var(--ink2)}
+ul.rules li{margin:3px 0}
+.btn{border:0;border-radius:10px;padding:11px 20px;font-weight:600;background:var(--brand);color:#fff;transition:.15s}
+.btn:hover{background:#7a2731}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid #e2c9cc}
+.btn.ghost:hover{background:var(--brandSoft)}
+.btn.sm{padding:7px 13px;font-size:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.secHead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:12px}
+.secHead .cnt{font-size:13px;color:var(--mute)}
+.q{padding:18px 20px}
+.qn{display:flex;gap:12px}
+.num{flex:none;width:28px;height:28px;border-radius:8px;background:#f1f2f4;color:var(--ink2);display:grid;place-items:center;font-size:13px;font-weight:700}
+.q.done .num{background:var(--brandSoft);color:var(--brand)}
+.qbody{flex:1;min-width:0}
+.qt{font-size:17.5px;margin:2px 0 12px}
+.qt.zh{font-size:19px;letter-spacing:.3px}
+.tag{font-size:11.5px;color:var(--mute);text-transform:none;margin-bottom:2px}
+.opts{display:grid;gap:8px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 13px;color:var(--ink);transition:.12s}
+.opt:hover{border-color:#d9b9bd;background:#fffafa}
+.opt .k{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #c8cdd4;font-size:12px;display:grid;place-items:center;color:var(--ink2);margin-top:2px}
+.opt .v{font-size:17px}
+.opt.sel{border-color:var(--brand);background:var(--brandSoft)}
+.opt.sel .k{background:var(--brand);border-color:var(--brand);color:#fff}
+.tf{display:flex;gap:10px}
+.tf .opt{width:84px;justify-content:center;font-weight:700;font-size:18px}
+.tinput{width:100%;max-width:320px;border:1px solid #d5d9df;border-radius:10px;padding:10px 13px;font:19px var(--zh);outline:none}
+.hint{font-size:13px;color:var(--mute);margin-top:6px}
+.tokens,.built{display:flex;flex-wrap:wrap;gap:8px}
+.built{min-height:50px;border:1.5px dashed #d5d9df;border-radius:10px;padding:8px;margin-bottom:10px;background:#fcfcfd}
+.tok{border:1px solid #d5d9df;background:#fff;border-radius:8px;padding:6px 12px;font:18px var(--zh);color:var(--ink)}
+.tok:hover{border-color:var(--brand2)}
+.tok.used{opacity:.25;pointer-events:none}
+.built .tok{background:var(--brandSoft);border-color:#e2c9cc}
+.passage{background:#fbfaf7;border:1px solid #ece6da;border-radius:12px;padding:18px 22px;margin-bottom:16px}
+.passage h3{font:700 20px var(--zh);text-align:center;margin:0 0 10px}
+.passage p{font:18px/2 var(--zh);text-indent:2em;margin:0 0 8px}
+.audio{display:flex;align-items:center;gap:14px;background:#fbfaf7;border:1px solid #ece6da;border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.play{width:44px;height:44px;border-radius:50%;border:0;background:var(--brand);color:#fff;display:grid;place-items:center;flex:none}
+.play:disabled{background:#c9c9c9}
+.play svg{width:18px;height:18px}
+.abar{flex:1;height:6px;border-radius:9px;background:#e9e4da;overflow:hidden}
+.abar i{display:block;height:100%;width:0;background:var(--gold)}
+.alab{font-size:13px;color:var(--ink2);min-width:110px;text-align:right}
+.alab b{color:var(--brand)}
+.part{margin:22px 0 10px}
+.part h3{margin:0}
+.part p{margin:2px 0 0;color:var(--ink2);font-size:14.5px}
+.foot{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);z-index:18}
+.foot .wrap{display:flex;align-items:center;gap:12px;height:66px}
+.prog{flex:1;height:7px;border-radius:9px;background:#eceef1;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--brand);width:0;transition:.3s}
+.ptext{font-size:13px;color:var(--ink2);white-space:nowrap}
+textarea{width:100%;min-height:200px;border:1px solid #d5d9df;border-radius:12px;padding:14px;font:18px/1.9 var(--zh);outline:none;resize:vertical}
+.checks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.checks span{font-size:12.5px;padding:3px 9px;border-radius:999px;background:#f1f2f4;color:var(--mute)}
+.checks span.on{background:var(--okSoft);color:var(--ok)}
+/* result */
+.scoreTop{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.ring{width:150px;height:150px;flex:none;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .c b{font-size:34px;line-height:1}
+.ring .c span{font-size:12.5px;color:var(--mute)}
+.grade{display:inline-block;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:6px}
+.bars{display:grid;gap:12px;margin-top:6px}
+.bar .lab{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.bar .tr{height:9px;border-radius:9px;background:#eceef1;overflow:hidden}
+.bar .tr i{display:block;height:100%}
+.assess p{margin:0 0 10px;color:var(--ink2)}
+.assess h3{margin-top:14px}
+.assess ul{margin:4px 0 0;padding-left:20px;color:var(--ink2)}
+.send{border:1.5px solid var(--brand);background:#fffafa}
+.send ol{margin:6px 0 14px;padding-left:20px;color:var(--ink2)}
+.review .q{border-left:4px solid var(--line)}
+.review .q.r-ok{border-left-color:var(--ok)}
+.review .q.r-bad{border-left-color:var(--bad)}
+.ans{font-size:14.5px;margin-top:10px;display:grid;gap:4px}
+.ans .you{color:var(--bad)}
+.ans .you.ok{color:var(--ok)}
+.ans .right{color:var(--ok)}
+.exp{margin-top:10px;background:#f8f6f1;border-radius:10px;padding:10px 13px;font-size:14.5px;color:var(--ink2)}
+.exp b{color:var(--ink)}
+.r-bad .exp{background:var(--badSoft)}
+.opt.okk{border-color:var(--ok);background:var(--okSoft)}
+.opt.badd{border-color:var(--bad);background:var(--badSoft)}
+.filter{display:flex;gap:6px;margin-bottom:12px}
+.filter button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13.5px;color:var(--ink2)}
+.filter button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.modal{position:fixed;inset:0;background:rgba(15,20,30,.45);display:none;place-items:center;z-index:50;padding:18px}
+.modal.on{display:grid}
+.modal .card{max-width:440px;width:100%}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+.hide{display:none!important}
+.script{font:15px/1.8 var(--zh);color:var(--ink2);margin-top:8px}
+details summary{cursor:pointer;color:var(--brand);font-size:14px}
+@media (max-width:620px){
+  .grid2,.opts.two{grid-template-columns:1fr}
+  .card{padding:18px 16px}
+  .q{padding:16px 14px}
+  h1{font-size:22px}
+  .alab{min-width:0}
+  .ttl span{display:none}
+  .ttl b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56vw}
+}
+@media print{header.top,nav.tabs,.foot,.send .row{display:none} body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo">當</div>
+  <div class="ttl"><b>Ôn tập Bài 9 · 那個城市好漂亮</b><span>Giáo trình Đương Đại 2 · Có phần nghe</span></div>
+  <div class="sp"></div>
+  <div class="timer hide" id="timer">00:00</div>
+</div></header>
+<nav class="tabs hide" id="tabs"><div class="wrap" id="tabsIn"></div></nav>
+<main><div class="wrap" id="view"></div></main>
+<div class="foot hide" id="foot"><div class="wrap">
+  <button class="btn ghost sm" id="prevBtn">‹ Trước</button>
+  <div class="prog"><i id="progBar"></i></div>
+  <span class="ptext" id="progText"></span>
+  <button class="btn sm" id="nextBtn">Tiếp ›</button>
+</div></div>
+<div class="modal" id="modal"><div class="card" id="modalIn"></div></div>
+<div class="toast" id="toast"></div>
+<audio id="player" preload="auto"></audio>
+
+<script>
+// Phần nghe — file âm thanh sách bài tập 當代中文課程2 作業本, bài 9
+const LISTEN = {
+  id: 'listen', title: 'Nghe', skill: 'Nghe',
+  intro: 'Đọc câu hỏi trước, sau đó bấm nút phát. Mỗi đoạn chỉ nghe được tối đa 3 lần, dừng giữa chừng vẫn tính là một lượt.',
+  parts: [
+    { audio: '09-1', title: 'I. Nghe và điền', instr: 'Nghe 5 câu, gõ phần còn thiếu bằng chữ Hán (phồn thể hay giản thể đều được).',
+      script: ['一、我忘不了第一次潛水的經驗。', '二、台北的生活費高，環境也比較擠。', '三、沒想到那個城市的建築這麼有特色。', '四、乾淨的海裡看得見各種顏色的魚，美極了。', '五、跟北部人比起來，南部人比較熱情。'],
+      items: [
+        { type: 'text', tag: 'Nghe · chính tả', q: '我＿＿＿第一次潛水的經驗。', a: ['忘不了'], ex: 'Câu nghe được: 我忘不了第一次潛水的經驗。忘不了 (wàng bù liǎo) = không thể quên, dạng khả năng của 了 liǎo.' },
+        { type: 'text', tag: 'Nghe · chính tả', q: '台北的生活費高，環境也＿＿＿。', a: ['比較擠', '比较挤'], ex: 'Câu nghe được: 台北的生活費高，環境也比較擠。擠 (jǐ) = chật chội. Nhiều bạn nghe nhầm thành 比較急 hoặc 比較几.' },
+        { type: 'text', tag: 'Nghe · chính tả', q: '沒想到那個城市的建築這麼＿＿＿。', a: ['有特色'], ex: 'Câu nghe được: 沒想到那個城市的建築這麼有特色。有特色 = có nét đặc sắc. 沒想到 = không ngờ.' },
+        { type: 'text', tag: 'Nghe · chính tả', q: '乾淨的海裡＿＿＿各種顏色的魚，美極了。', a: ['看得見', '看得见'], ex: 'Câu nghe được: 乾淨的海裡看得見各種顏色的魚，美極了。Audio đọc 看得見 (kàn de jiàn), là bổ ngữ khả năng: nhìn thấy được.' },
+        { type: 'text', tag: 'Nghe · chính tả', q: '＿＿＿＿＿，南部人比較熱情。', a: ['跟北部人比起來', '跟北部人比起来'], ex: 'Câu nghe được: 跟北部人比起來，南部人比較熱情。Cấu trúc A 跟 B 比起來 với vế sau có 比較.' },
+      ] },
+    { audio: '09-2', title: 'II-A. Nghe hội thoại ngắn, chọn đáp án đúng', instr: 'Mỗi đoạn có một người nam nói trước, một người nữ đáp lại. Câu hỏi hỏi ý của người nói câu thứ hai.',
+      script: ['1. 男：現在去泰國的機票才六千塊，我們一起去吧。　女：雖然才六千塊，不過我還是買不起。', '2. 男：美玲，春假的時候你到哪裡去玩了呢？　女：我忙著搬家，哪裡也沒去。', '3. 男：我現在越來越喜歡泰國菜了。　女：我記得你本來不喜歡吃酸酸的東西啊。', '4. 男：為什麼台灣到處都是廟，我覺得好奇怪。　女：這是很多亞洲國家的文化。我的國家也是，一點也不奇怪。', '5. 男：我想搬到高雄去住，吃飯和租公寓都比較便宜。　女：雖然跟台北比起來生活費低，但是天氣太熱了。'],
+      items: [
+        { type: 'mcq', tag: 'Nghe · hội thoại', q: '1. 這位小姐的意思是什麼？', opts: ['機票太貴了，她不想買。', '雖然機票很便宜，可是她不想跟這位先生去。', '雖然機票便宜，可是她沒錢買。'], a: 2,
+          ex: 'Người nữ nói: 雖然才六千塊，不過我還是買不起。才六千塊 cho thấy cô thấy vé rẻ, nhưng 買不起 = không đủ tiền mua. A sai vì cô không chê đắt. B sai vì cô không nói là không muốn đi cùng.' },
+        { type: 'mcq', tag: 'Nghe · hội thoại', q: '2. 美玲春假做了什麼？', opts: ['她搬家了。', '她沒做什麼事。', '她忙著到處去玩。'], a: 0,
+          ex: 'Mỹ Linh trả lời: 我忙著搬家，哪裡也沒去。Cô bận chuyển nhà nên không đi đâu cả, không phải là “không làm gì”. 哪裡也沒去 dễ làm bạn chọn nhầm B.' },
+        { type: 'mcq', tag: 'Nghe · hội thoại', q: '3. 這位小姐的意思是什麼？', opts: ['那位先生一直很喜歡吃酸酸的東西。', '那位先生喜歡吃的東西跟以前不一樣。', '那位先生沒吃過泰國菜。'], a: 1,
+          ex: 'Người nam: 我現在越來越喜歡泰國菜了. Người nữ: 我記得你本來不喜歡吃酸酸的東西啊 (tôi nhớ trước đây anh đâu thích đồ chua). 本來 = vốn dĩ, trước đây, nên khẩu vị của anh ấy đã thay đổi.' },
+        { type: 'mcq', tag: 'Nghe · hội thoại', q: '4. 下面哪一個是對的？', opts: ['亞洲國家都有很多廟。', '這位小姐覺得亞洲文化很奇怪。', '這位先生不太懂亞洲文化。'], a: 2,
+          ex: 'Người thấy lạ là người NAM (為什麼台灣到處都是廟，我覺得好奇怪), nên anh ấy chưa hiểu văn hóa châu Á. Người nữ nói 很多亞洲國家 (nhiều nước châu Á), không phải 亞洲國家都 (tất cả các nước), nên A sai. Cô nói 一點也不奇怪, nên B sai.' },
+        { type: 'mcq', tag: 'Nghe · hội thoại', q: '5. 這位小姐的意思是什麼？', opts: ['跟天氣比起來，生活費的影響比較大。', '台北的生活費不高，天氣也不熱。', '她不喜歡高雄，因為天氣太熱了。'], a: 2,
+          ex: 'Người nữ: 雖然跟台北比起來生活費低，但是天氣太熱了。Ý chính nằm sau 但是: Cao Hùng nóng quá, nên cô không thích. A là ý của người nam. B sai vì tiền sinh hoạt ở Đài Bắc cao hơn.' },
+      ] },
+    { audio: '09-3', title: 'II-B. Nghe đoạn văn, đúng chọn O, sai chọn X', instr: 'Đoạn văn kể về các chuyến đi của Cao Mỹ Linh.',
+      script: ['高美玲非常喜歡旅行。這次到台灣來學中文，當然是一個到亞洲國家旅行的好機會。她一放假就坐飛機到台灣附近的國家去看看。她先去日本的大城市，看到到處乾乾淨淨的，路上的車很多，人也很多，大家看起來很忙。她又到泰國去。泰國大城市的人很多，車更多，交通很擠，可是大家看起來比較輕鬆。她也發現日本、泰國、台灣到處是廟，廟裡總是很多人，她覺得很特別。不過這三個國家的天氣不一樣，建築的顏色不一樣，菜的味道也不一樣。雖然都是亞洲國家，但是文化不同，就差了很多。'],
+      items: [
+        { type: 'tf', tag: 'Nghe · đoạn văn', q: '1. 高美玲一邊學中文，一邊到處旅行。', a: true,
+          ex: 'Mỹ Linh sang Đài Loan học tiếng Trung, và 一放假就坐飛機到台灣附近的國家去看看 (cứ được nghỉ là bay đi các nước gần Đài Loan). Vừa học vừa đi du lịch, nên câu này đúng.' },
+        { type: 'tf', tag: 'Nghe · đoạn văn', q: '2. 高美玲除了去日本，也去了泰國。', a: true,
+          ex: '她先去日本的大城市……她又到泰國去. Cô đi Nhật trước, sau đó lại đi Thái Lan.' },
+        { type: 'tf', tag: 'Nghe · đoạn văn', q: '3. 高美玲覺得日本到處都很乾淨。', a: true,
+          ex: '看到到處乾乾淨淨的: thấy chỗ nào ở Nhật cũng sạch sẽ.' },
+        { type: 'tf', tag: 'Nghe · đoạn văn', q: '4. 泰國人跟日本人一樣都很忙。', a: false,
+          ex: 'Người Nhật 看起來很忙, còn người Thái 看起來比較輕鬆 (trông thoải mái hơn). Hai nơi khác nhau, nên câu này sai.' },
+        { type: 'tf', tag: 'Nghe · đoạn văn', q: '5. 亞洲國家的菜，味道都差不多。', a: false,
+          ex: 'Đoạn văn nói 菜的味道也不一樣，雖然都是亞洲國家，但是文化不同，就差了很多. Mùi vị món ăn khác nhau nhiều, nên câu này sai.' },
+      ] },
+    { audio: '09-4', title: 'II-C. Nghe và điền bảng', instr: 'Nghe từng đoạn, ghi lại người đó có làm được việc ấy hay không bằng động từ + bổ ngữ. Ví dụ của sách: 馬安同「看得見」窗子外面的大樓，陳月美「看不見」.',
+      script: ['例：馬安同看得見窗子外面的大樓，可是陳月美看不見。', '1. 馬安同告訴陳月美她要搬家了，因為現在住的地方不方便，晚上找不到吃東西的地方。陳月美跟安同說，可以搬到她家附近，因為她家附近有個夜市，什麼東西都買得到，方便極了。', '2. 李東健剛開始學中文的時候，常常聽不懂老師說的話，作業也常常沒寫完，現在越來越好了。', '3. 高美玲聽說田中誠一租了新公寓，就去看看。那個公寓又大又舒服，高美玲很喜歡。但是現在是學生，怎麼租得起這麼貴的房子呢？', '4. 陳月美這個週末第一次去參加台灣朋友的婚禮，她覺得真熱鬧也真有趣，回家以後還忘不了新娘那件漂亮的禮服。', '5. 李東健今天上功夫課，沒準備好練習的衣服，老師很不高興。'],
+      items: [
+        { type: 'text', tag: 'Nghe · bổ ngữ', q: '馬安同（現在住的地方）晚上＿＿＿吃的東西。', a: ['找不到'], ex: 'Đoạn 1: 晚上找不到吃東西的地方 → buổi tối không tìm được chỗ ăn. 找不到 = tìm không ra.' },
+        { type: 'text', tag: 'Nghe · bổ ngữ', q: '陳月美家附近的夜市，什麼東西都＿＿＿。', a: ['買得到', '买得到'], ex: 'Đoạn 1: 她家附近有個夜市，什麼東西都買得到 → thứ gì cũng mua được. 什麼…都 + dạng khẳng định 買得到.' },
+        { type: 'text', tag: 'Nghe · bổ ngữ', q: '李東健剛開始學中文的時候，常常＿＿＿老師說的話。', a: ['聽不懂', '听不懂'], ex: 'Đoạn 2: 常常聽不懂老師說的話 → thường nghe không hiểu thầy cô nói gì.' },
+        { type: 'text', tag: 'Nghe · bổ ngữ', q: '李東健以前的作業也常常＿＿＿。', a: ['沒寫完', '没写完', '寫不完', '写不完'], ex: 'Đoạn 2: 作業也常常沒寫完 → bài tập cũng hay làm không xong. Audio dùng 沒寫完 (kết quả); viết 寫不完 cũng chấp nhận.' },
+        { type: 'text', tag: 'Nghe · bổ ngữ', q: '田中誠一的新公寓很貴，高美玲是學生，她＿＿＿。', a: ['租不起'], ex: 'Đoạn 3: 現在是學生，怎麼租得起這麼貴的房子呢？ Đây là câu hỏi tu từ (怎麼…呢), nghĩa thật là 租不起: sinh viên thì làm sao thuê nổi.' },
+        { type: 'text', tag: 'Nghe · bổ ngữ', q: '參加婚禮以後，陳月美還＿＿＿新娘那件漂亮的禮服。', a: ['忘不了'], ex: 'Đoạn 4: 回家以後還忘不了新娘那件漂亮的禮服 → về nhà rồi vẫn không quên được chiếc váy cưới đẹp của cô dâu.' },
+        { type: 'text', tag: 'Nghe · bổ ngữ', q: '李東健今天上功夫課，＿＿＿練習的衣服。', a: ['沒準備好', '没准备好'], ex: 'Đoạn 5: 沒準備好練習的衣服，老師很不高興 → chưa chuẩn bị đồ tập nên thầy không vui. Phủ định của V好 dùng 沒.' },
+      ] },
+  ]
+};
+
+// Ngân hàng câu hỏi (trừ phần nghe) — chữ phồn thể
+const SECTIONS_MAIN = [
+{
+  id: 'vocab', title: 'Từ vựng', skill: 'Từ vựng',
+  intro: 'Chọn từ thích hợp nhất. Có nhiều đáp án nghe “có vẻ đúng”, hãy đọc kỹ cả câu.',
+  items: [
+    { type: 'mcq', tag: 'Từ vựng bài 9', q: '這家店的牛肉麵很有＿＿＿，別的地方吃不到這種味道。', opts: ['特色', '顏色', '氣氛', '建築'], a: 0,
+      ex: '特色 là “nét riêng, nét đặc sắc”. Vế sau “chỗ khác không ăn được vị này” cho thấy quán có nét riêng. 顏色 là màu sắc, 氣氛 là bầu không khí, 建築 là công trình kiến trúc, đều không hợp với 牛肉麵.' },
+    { type: 'mcq', tag: 'Từ vựng bài 9', q: '婚禮的＿＿＿熱鬧得不得了，每個客人都很開心。', opts: ['味道', '氣氛', '特色', '經驗'], a: 1,
+      ex: '熱鬧 (náo nhiệt) dùng để tả 氣氛 (bầu không khí) của buổi tiệc, đám cưới. 味道 là mùi vị của món ăn, 經驗 là kinh nghiệm/trải nghiệm.' },
+    { type: 'mcq', tag: 'Từ vựng bài 9', q: '週末的夜市人多極了，＿＿＿得走不動。', opts: ['寬', '夠', '擠', '老'], a: 2,
+      ex: '擠 là “chật, chen chúc”. Người đông đến mức đi không nổi nên dùng 擠得走不動. 寬 là rộng, trái nghĩa với ý câu.' },
+    { type: 'mcq', tag: 'Từ vựng bài 9', q: '這條馬路很＿＿＿，可以同時開四輛汽車。', opts: ['擠', '寬', '熱鬧', '現代'], a: 1,
+      ex: '寬 là “rộng”, dùng cho đường, phòng. Bốn xe chạy song song được thì đường phải rộng.' },
+    { type: 'mcq', tag: 'Từ vựng bài 9', q: '南部人很＿＿＿，常常請我們到他們家吃飯。', opts: ['熱鬧', '熱情', '熱多了', '現代'], a: 1,
+      ex: '熱情 là “nhiệt tình, hiếu khách”, dùng cho người. 熱鬧 là “náo nhiệt”, dùng cho nơi chốn, không khí. Đây là cặp từ học viên hay nhầm.' },
+    { type: 'mcq', tag: 'Từ vựng bài 9', q: '這棟大樓一共有二十＿＿＿，我住在第八層。', opts: ['樓', '層', '間', '個'], a: 1,
+      ex: '層 là lượng từ đếm số tầng: 二十層 = tổng cộng 20 tầng. Nói 二十樓 là “lầu 20”, tức chỉ một tầng cụ thể, không phải tổng số tầng.' },
+    { type: 'mcq', tag: 'Từ vựng bài 9', q: '我們只帶了兩百塊，買兩張電影票不＿＿＿。', opts: ['到', '起', '夠', '好'], a: 2,
+      ex: '夠 (đủ) là tính từ đứng làm vị ngữ: 錢不夠, 不夠買. 到, 起, 好 đều là bổ ngữ, phải đứng sau động từ (買不起, 買不到), không đứng một mình sau 不 như ở đây.' },
+    { type: 'mcq', tag: 'Từ vựng bài 9', q: '跟熱鬧的城市比起來，我比較喜歡住在＿＿＿，那裡的生活輕鬆多了。', opts: ['市區', '鄉下', '百貨公司', '大樓'], a: 1,
+      ex: '鄉下 (nông thôn, miền quê) đối lập với 城市. Vế sau “cuộc sống thoải mái hơn nhiều” cũng gợi ý miền quê.' },
+  ]
+},
+{
+  id: 'gram9', title: 'Ngữ pháp bài 9', skill: 'Ngữ pháp',
+  intro: 'Phần A: gõ động từ + bổ ngữ (gõ chữ Hán, phồn thể hay giản thể đều được). Phần B: chọn câu đúng. Phần C: bấm các thẻ theo đúng thứ tự để tạo câu.',
+  items: [
+    { type: 'text', tag: 'V得起 / V不起', q: '這件禮服租一天要三萬塊，我是學生，怎麼＿＿＿（租）呢？', a: ['租得起', '租得起呢'],
+      ex: '怎麼…呢 là câu hỏi tu từ, nghĩa là “làm sao mà thuê nổi”, tức là không thuê nổi. Sau 怎麼 dùng dạng khẳng định 租得起. 起 chỉ dùng ở dạng khả năng (V得起 / V不起) và nói về chuyện có đủ tiền hay không.' },
+    { type: 'text', tag: 'V到', q: '你說話太小聲了，坐在後面的同學＿＿＿（聽）嗎？', a: ['聽得到', '聽得見', '听得到', '听得见'],
+      ex: 'Hỏi về khả năng có nghe được hay không nên dùng bổ ngữ khả năng: 聽得到 hoặc 聽得見. Ở Đài Loan 到 được dùng nhiều hơn 見.' },
+    { type: 'text', tag: 'V得了 / V不了', q: '這麼多菜，我一個人怎麼吃也＿＿＿（吃），你們也來吃吧！', a: ['吃不完', '吃不了', '吃不下'],
+      ex: 'Nhiều món quá, một mình không ăn hết nên dùng 吃不完 / 吃不了 / 吃不下 (dạng phủ định của bổ ngữ khả năng). Không dùng 吃不起 vì 起 nói về tiền.' },
+    { type: 'text', tag: 'V好', q: '下個星期就要搬家了，要帶的東西，你都＿＿＿（準備）了沒有？', a: ['準備好', '准备好'],
+      ex: 'V好 diễn tả hành động đã làm xong xuôi, sẵn sàng. Câu hỏi “都…了沒有” nên điền 準備好.' },
+    { type: 'text', tag: 'V到', q: '我在網路上找了一個下午，才＿＿＿（找）那家很有特色的咖啡店。', a: ['找到', '找到了'],
+      ex: '找到 nghĩa là “tìm được, tìm thấy” (到 chỉ kết quả thành công). Trước đó có 才 (“mãi mới”) nên chỉ cần 找到. 找好 dùng khi chuẩn bị xong tài liệu, không dùng cho việc tìm ra một chỗ.' },
+    { type: 'mcq', tag: '極了 / 多了 với 比', q: 'Câu nào ĐÚNG?', opts: ['泰國菜比日本菜辣極了。', '泰國菜比日本菜辣多了。', '泰國菜比日本菜很辣。', '泰國菜比日本菜辣得很。'], a: 1,
+      ex: 'Trong câu so sánh với 比, chỉ dùng 多了 / 得多 / 一點 sau tính từ. 極了, 得很, 得不得了 và 很 đều KHÔNG được dùng sau 比.' },
+    { type: 'mcq', tag: '像…一樣', q: '小籠包＿＿＿包子一樣不一樣？', opts: ['像', '跟', '比', '對'], a: 1,
+      ex: 'Câu hỏi dạng A-không-A (一樣不一樣) chỉ dùng với 跟…一樣, không dùng với 像…一樣. 像 không đi với hình thức hỏi này.' },
+    { type: 'mcq', tag: 'A 跟 B 比起來', q: 'Câu nào ĐÚNG?', opts: ['跟台北比起來，台南不熱鬧。', '跟台北比起來，台南比較不熱鬧。', '跟台北比起來，台南沒熱鬧。', '台南跟台北比起來，不熱鬧極了。'], a: 1,
+      ex: 'Vế sau của 跟…比起來 cần có từ chỉ mức độ như 比較, 多了, 一點. Không phủ định trực tiếp bằng 不 / 沒. Nếu muốn ý phủ định, nói 比較不熱鬧.' },
+    { type: 'mcq', tag: 'V好 / V完', q: '我已經＿＿＿蛋糕了，我們走吧！', opts: ['吃好', '吃完', '吃起', '吃到'], a: 1,
+      ex: '吃 không kết hợp với 好 (theo bảng trong bài). “Ăn xong rồi, đi thôi” dùng 吃完. 吃到 là “được ăn, ăn được (món khó tìm)”, 吃起 sai vì 起 chỉ dùng ở dạng 吃得起 / 吃不起.' },
+    { type: 'mcq', tag: 'V得起 / V不起', q: '那支新手機要五萬塊，我現在＿＿＿。', opts: ['沒買起', '買不起', '不買得起', '買起了'], a: 1,
+      ex: '起 chỉ xuất hiện ở dạng khả năng: 買得起 / 買不起. Không có 買起, 沒買起, 買起了.' },
+    { type: 'mcq', tag: 'V到', q: '沒＿＿＿你爸爸這麼會做菜！', opts: ['想好', '想到', '想起來', '想得好'], a: 1,
+      ex: '沒想到 = “không ngờ”, là cách nói cố định của bài 9. 想好 là đã nghĩ xong, quyết định xong. 想起來 là nhớ ra.' },
+    { type: 'mcq', tag: 'V好', q: 'Câu nào SAI?', opts: ['我還沒搬好。', '我不搬好家。', '東西都搬好了。', '你搬好了沒有？'], a: 1,
+      ex: 'Phủ định của V好 (kết quả) dùng 沒 / 還沒: 我還沒搬好. Không nói 不搬好. Ba câu còn lại đều đúng.' },
+    { type: 'mcq', tag: '像…一樣', q: '妹妹＿＿＿姐姐那麼常買新衣服。', opts: ['不像', '像不', '沒像', '不跟'], a: 0,
+      ex: 'Dạng phủ định của 像…一樣 là 不像…(那麼…). Câu này nghĩa: em gái không hay mua quần áo mới như chị.' },
+    { type: 'order', tag: 'A 跟 B 比起來', q: 'Sắp xếp thành câu: “So với ở Đài Loan, mùa hè ở Việt Nam nóng hơn nhiều.”', tokens: ['熱多了', '比起來', '越南的夏天', '跟', '台灣的'],
+      a: ['越南的夏天跟台灣的比起來熱多了', '跟台灣的比起來越南的夏天熱多了'],
+      ex: 'Cấu trúc: A 跟 B 比起來，A + (比較 / 多了…). Có thể đưa A lên đầu: 越南的夏天跟台灣的比起來，熱多了. Hoặc lược A ở đầu: 跟台灣的比起來，越南的夏天熱多了.' },
+    { type: 'order', tag: '像…一樣', q: 'Sắp xếp thành câu: “Học ngôn ngữ cũng giống như học nấu ăn, luyện nhiều sẽ giỏi.”', tokens: ['學做菜', '一樣', '學語言', '多練習', '像', '就會學得好'],
+      a: ['學語言像學做菜一樣多練習就會學得好'],
+      ex: 'A 像 B 一樣: 學語言 (A) 像 學做菜 (B) 一樣. Sau đó là vế giải thích 多練習就會學得好.' },
+    { type: 'order', tag: '把…V好', q: 'Sắp xếp thành câu: “Trước khi đi, tôi phải làm xong bài tập đã.”', tokens: ['寫好', '我得先', '功課', '出去以前', '把'],
+      a: ['出去以前我得先把功課寫好'],
+      ex: 'Câu chữ 把: chủ ngữ + 把 + tân ngữ + V + bổ ngữ (好). Cụm thời gian 出去以前 đặt ở đầu câu là tự nhiên nhất: 出去以前，我得先把功課寫好.' },
+  ]
+},
+{
+  id: 'old', title: 'Ôn bài 1–8', skill: 'Ôn bài cũ',
+  intro: 'Các điểm ngữ pháp quan trọng của bài 1 đến bài 8. Mỗi câu đều có bẫy, đọc kỹ trước khi chọn.',
+  items: [
+    { type: 'mcq', tag: 'Bài 1 · 離', q: 'Câu nào ĐÚNG?', opts: ['我家不離學校遠。', '我家離學校不遠。', '我家從學校不遠。', '我家離學校不很遠。'], a: 1,
+      ex: 'Cấu trúc A 離 B + 遠/近. Phủ định đặt trước tính từ: 離學校不遠, không đặt trước 離.' },
+    { type: 'mcq', tag: 'Bài 1 · V起來', q: '這道越南菜＿＿＿，可是吃起來一點也不辣。', opts: ['看起來很辣', '看起來不很辣', '很看起來辣', '看很起來辣'], a: 0,
+      ex: 'V起來 + Vs dùng để đánh giá theo cảm nhận: 看起來很辣 (trông có vẻ cay). Vế sau dùng 可是 để đối lập: ăn thì không cay.' },
+    { type: 'mcq', tag: 'Bài 2 · 一點也不', q: 'Câu nào ĐÚNG?', opts: ['他今天一點也沒吃飯。', '他今天一點飯也沒吃。', '他今天沒吃一點也飯。', '他今天一點也飯沒吃。'], a: 1,
+      ex: 'Khi có tân ngữ, tân ngữ chen vào giữa: 一點 + O + 也 + 沒/不 + V → 一點飯也沒吃.' },
+    { type: 'mcq', tag: 'Bài 2 · V + Vs一點', q: '你走得太快了，＿＿＿！我跟不上。', opts: ['走一點慢', '走慢一點', '慢慢一點走', '很慢走'], a: 1,
+      ex: 'Câu cầu khiến: V + Vs + 一點 → 走慢一點. Tính từ đứng trước 一點.' },
+    { type: 'mcq', tag: 'Bài 3 · 才 (chỉ)', q: '這本字典＿＿＿兩百塊，一點也不貴。', opts: ['只', '才', '就', '還'], a: 1,
+      ex: '才 + số lượng = “chỉ có (ít hơn mong đợi)”. 只 không đứng ngay trước con số như thế này (phải nói 只要兩百塊).' },
+    { type: 'mcq', tag: 'Bài 3 · V過', q: 'Câu nào ĐÚNG?', opts: ['我昨天去過故宮。', '我昨天去了故宮。', '我不去過法國。', '我去過了法國昨天。'], a: 1,
+      ex: '過 nói về kinh nghiệm “đã từng”, không đi với thời điểm cụ thể như 昨天. Việc xảy ra ở một thời điểm cụ thể dùng 了. Phủ định của 過 là 沒V過.' },
+    { type: 'mcq', tag: 'Bài 4 · 跟 / 給 / 對', q: '老師一進教室就＿＿＿我們笑了笑。', opts: ['給', '跟', '對', '替'], a: 2,
+      ex: '笑 (cười với ai) chỉ dùng 對: 對我們笑. Đây là bẫy hay gặp, vì tiếng Việt nói “cười với”.' },
+    { type: 'mcq', tag: 'Bài 4 · 除了…還…', q: '除了法文以外，她＿＿＿會說英文和日文。', opts: ['都', '才', '還', '就'], a: 2,
+      ex: '除了…以外，還/也… = “ngoài … ra còn …”. 都 dùng khi nghĩa là loại trừ (除了他，大家都來了), không hợp ở đây.' },
+    { type: 'mcq', tag: 'Bài 5 · 還', q: '已經八點了，他還＿＿＿到，我們再等一下吧。', opts: ['不', '沒', '別', '沒有不'], a: 1,
+      ex: 'Chưa đến (một việc đáng lẽ đã xảy ra) dùng 還沒 + V. 還不 dùng cho thói quen hoặc ý chí (他還不想走).' },
+    { type: 'mcq', tag: 'Bài 5 · V著 + V', q: 'Câu nào ĐÚNG?', opts: ['我一邊站，一邊吃麵。', '我站著吃麵。', '我吃著站麵。', '我站吃著麵。'], a: 1,
+      ex: 'Muốn nói tư thế hoặc cách thức khi làm việc khác: V1著 + V2 → 站著吃麵. 一邊…一邊… dùng cho hai hành động chủ động, không dùng với 站.' },
+    { type: 'mcq', tag: 'Bài 6 · 把…V在', q: '請你把這些書＿＿＿書架上。', opts: ['放給', '放在', '在放', '放到給'], a: 1,
+      ex: 'Đặt vật ở đâu: 把 + O + 放在 + nơi chốn. 給 chỉ dùng khi đối tượng nhận là người.' },
+    { type: 'mcq', tag: 'Bài 6 · 給', q: '媽媽生日的時候，我＿＿＿她做了一個蛋糕。', opts: ['給', '對', '跟', '把'], a: 0,
+      ex: 'Làm gì cho ai: 給 + người + V. Không thể bỏ 給 mà nói 我做她一個蛋糕.' },
+    { type: 'mcq', tag: 'Bài 7 · Bổ ngữ xu hướng', q: '下雨了，弟弟從外面跑＿＿＿了。', opts: ['回來家', '回家來', '來回家', '家回來'], a: 1,
+      ex: 'Nơi chốn đặt giữa V2 và 來/去: 跑回家來. Không nói 回來家.' },
+    { type: 'mcq', tag: 'Bài 7 · Câu tồn tại', q: 'Câu nào ĐÚNG?', opts: ['很多人站著路口。', '路口站著很多人。', '在路口很多人站著。', '路口很多人站著了。'], a: 1,
+      ex: 'Câu tồn tại: Nơi chốn + V著/了 + người/vật → 路口站著很多人. Nơi chốn phải đứng đầu câu.' },
+    { type: 'mcq', tag: 'Bài 8 · V完', q: 'Câu nào ĐÚNG?', opts: ['我考試完了，現在輕鬆極了。', '我考完試了，現在輕鬆極了。', '我完考試了，現在輕鬆極了。', '我考試了完，現在輕鬆極了。'], a: 1,
+      ex: '考試 là động từ ly hợp, 完 chen vào giữa: 考完試. Tương tự 吃完飯, 上完課.' },
+    { type: 'mcq', tag: 'Bài 8 · Bổ ngữ khả năng', q: '這麼多作業，今天晚上我一定寫＿＿＿。', opts: ['不起', '不完', '不見', '不會'], a: 1,
+      ex: 'Không thể làm xong vì nhiều quá: 寫不完. 寫不起 sai vì 起 chỉ nói về tiền. 寫不見 không tồn tại.' },
+    { type: 'mcq', tag: 'Bài 8 · Bổ ngữ khả năng', q: '老師說得太快了，我＿＿＿。', opts: ['不聽懂', '聽不懂', '沒聽得懂', '聽懂不'], a: 1,
+      ex: 'Phủ định của bổ ngữ khả năng: V + 不 + C → 聽不懂. Không đặt 不 trước động từ.' },
+  ]
+},
+{
+  id: 'read', title: 'Đọc hiểu', skill: 'Đọc hiểu',
+  intro: 'Đọc bài viết của Minh Hà rồi trả lời. Câu O/X: đúng chọn O, sai chọn X.',
+  passage: {
+    title: '我的兩個城市',
+    text: [
+      '我叫阮明河，是越南人，去年九月來台灣學中文。來台灣以前，我一直住在河內。河內跟台北比起來，天氣差不多，夏天都熱得不得了，可是河內的冬天比台北冷一點。',
+      '台北的交通方便極了，到處都有捷運和公車，所以我很少騎機車。在河內，大家都騎機車上班、上課，馬路上擠得很。',
+      '台北的房租貴得很，我一個人租不起套房，所以跟兩個同學一起住在學校附近的公寓。我們的公寓在一棟七層的大樓裡，房間不大，但是光線很好。',
+      '越南菜跟台灣菜比起來，越南菜酸一點，因為我們做菜常常放檸檬。在台北，越南小吃店不少，想吃河粉的時候，我都吃得到。可是我還沒吃到像媽媽做的一樣好吃的河粉。',
+      '上個月我跟同學去了台南。跟台北比起來，台南的現代大樓少多了，可是老建築很多，到處都是廟，就像河內有很多老房子一樣。那裡的人熱情極了，那次旅行是一個忘不了的經驗。'
+    ]
+  },
+  items: [
+    { type: 'tf', tag: 'Đọc hiểu', q: '河內的冬天沒有台北那麼冷。', a: false,
+      ex: 'Bài viết: “河內的冬天比台北冷一點” → Hà Nội lạnh hơn Đài Bắc, nên câu này sai.' },
+    { type: 'tf', tag: 'Đọc hiểu', q: '明河在台北常常騎機車去上課。', a: false,
+      ex: 'Bài viết: “所以我很少騎機車” → Minh Hà ít khi đi xe máy vì giao thông công cộng tiện.' },
+    { type: 'tf', tag: 'Đọc hiểu', q: '明河一個人租了一間套房。', a: false,
+      ex: '“我一個人租不起套房，所以跟兩個同學一起住” → không đủ tiền thuê một mình, ở chung với hai bạn.' },
+    { type: 'tf', tag: 'Đọc hiểu', q: '明河在台北吃得到河粉。', a: true,
+      ex: '“想吃河粉的時候，我都吃得到” → ăn được. Câu sau chỉ nói chưa ăn được tô nào ngon như mẹ nấu.' },
+    { type: 'mcq', tag: 'Đọc hiểu', q: '為什麼越南菜的味道比台灣菜酸一點？', opts: ['因為越南天氣熱', '因為越南人做菜常常放檸檬', '因為越南小吃店很多', '因為媽媽做的菜比較酸'], a: 1,
+      ex: '“越南菜酸一點，因為我們做菜常常放檸檬”.' },
+    { type: 'mcq', tag: 'Đọc hiểu', q: '關於台南，哪一個「不對」？', opts: ['老建築很多', '到處都有廟', '那裡的人很熱情', '現代大樓比台北多'], a: 3,
+      ex: '“跟台北比起來，台南的現代大樓少多了” → ít hơn nhiều, nên “nhiều hơn Đài Bắc” là sai.' },
+    { type: 'mcq', tag: 'Đọc hiểu', q: '「我還沒吃到像媽媽做的一樣好吃的河粉」是什麼意思？', opts: ['明河不喜歡台灣的河粉', '台灣的河粉都沒有媽媽做的那麼好吃', '台灣沒有賣河粉的店', '媽媽做的河粉不好吃'], a: 1,
+      ex: 'Câu này kết hợp 吃到 (ăn được) và 像…一樣 (giống như): chưa ăn được tô phở nào ngon như mẹ nấu, tức là phở ở Đài Loan chưa ngon bằng.' },
+  ]
+},
+];
+
+const WRITING = {
+  title: 'Viết đoạn văn',
+  prompt: 'Viết một đoạn khoảng 80–120 chữ so sánh hai thành phố em từng sống hoặc từng đến (thời tiết, giao thông, đồ ăn, con người…). Dùng ít nhất 3 trong các cấu trúc sau: A跟B比起來…、像…一樣、極了／得不得了／得很、V得起／V不起、V得到／V不到.',
+  checks: [
+    { label: '跟…比起來', re: /(跟|和).{1,12}比起來/ },
+    { label: '像…一樣', re: /像.{1,15}一樣/ },
+    { label: '極了 / 得不得了 / 得很', re: /(極了|极了|得不得了|得很)/ },
+    { label: 'V得起 / V不起', re: /(得起|不起)/ },
+    { label: 'V得到 / V不到', re: /(得到|不到)/ },
+  ]
+};
+
+const AUDIO = {'09-1':'audio/09-1.mp3','09-2':'audio/09-2.mp3','09-3':'audio/09-3.mp3','09-4':'audio/09-4.mp3'};
+
+</script>
+<script>
+const LS = 'dd2_b9_review_v1';
+const SECTIONS = [LISTEN, ...SECTIONS_MAIN];
+SECTIONS.forEach(s => { if (!s.parts) s.parts = [{ items: s.items }]; s.items = s.parts.flatMap(p => p.items); });
+let QID = 0; SECTIONS.forEach(s => s.items.forEach(it => { it.id = 'q' + (++QID); it.sec = s.id; }));
+const ALLQ = SECTIONS.flatMap(s => s.items);
+const STEPS = [...SECTIONS.map(s => s.id), 'write'];
+
+let st = JSON.parse(localStorage.getItem(LS) || 'null') || { name: '', cls: '', ans: {}, plays: {}, writing: '', step: -1, start: 0, end: 0, submitted: false, order: {} };
+const save = () => localStorage.setItem(LS, JSON.stringify(st));
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const L = 'ABCD';
+const T2S = { '聽':'听','說':'说','準':'准','備':'备','見':'见','還':'还','買':'买','喝':'喝','裡':'里','這':'这','樣':'样','麼':'么','來':'来','們':'们','電':'电','話':'话','經':'经','驗':'验','環':'环','擠':'挤','築':'筑','顏':'颜','魚':'鱼','極':'极','跟':'跟','東':'东','書':'书','課':'课','禮':'礼','服':'服','寫':'写','業':'业','學':'学','車':'车','幾':'几','發':'发','現':'现','難':'难','錢':'钱','飯':'饭','練':'练','習':'习','乾':'干','淨':'净','邊':'边','後':'后','與':'与','會':'会','開':'开','鄉':'乡','氣':'气','層':'层','樓':'楼','輕':'轻','鬆':'松','歡':'欢','麵':'面','檸':'柠','檬':'檬','亞':'亚','廟':'庙','國':'国','時':'时','間':'间','問':'问','題':'题','對':'对','覺':'觉','費':'费','區':'区','熱':'热','鬧':'闹','雖':'虽','實':'实','種':'种','點':'点','場':'场','歲':'岁','長':'长','門':'门','爾':'尔','讓':'让','誰':'谁','餐':'餐','廳':'厅','貴':'贵','樂':'乐','愛':'爱' };
+const norm = s => String(s || '').replace(/[\s，。、！？!?,.；;：:「」“”"'（）()＿_]/g, '').split('').map(c => T2S[c] || c).join('');
+const fmt = ms => { const t = Math.max(0, Math.round(ms / 1000)); return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2200); }
+
+function answered(it) { const v = st.ans[it.id]; if (it.type === 'order') return Array.isArray(v) && v.length === it.tokens.length; return v !== undefined && v !== null && v !== ''; }
+function isRight(it) {
+  const v = st.ans[it.id];
+  if (it.type === 'mcq') return v === it.a;
+  if (it.type === 'tf') return v === it.a;
+  if (it.type === 'text') return it.a.some(a => norm(a) === norm(v));
+  if (it.type === 'order') { if (!Array.isArray(v)) return false; const s = norm(v.map(i => it.tokens[i]).join('')); return it.a.some(a => norm(a) === s); }
+  return false;
+}
+function shownAns(it, v) {
+  if (v === undefined || v === null || v === '' || (Array.isArray(v) && !v.length)) return '(bỏ trống)';
+  if (it.type === 'mcq') return L[v] + '. ' + it.opts[v];
+  if (it.type === 'tf') return v ? 'O' : 'X';
+  if (it.type === 'order') return v.map(i => it.tokens[i]).join(' ');
+  return v;
+}
+function rightAns(it) {
+  if (it.type === 'mcq') return L[it.a] + '. ' + it.opts[it.a];
+  if (it.type === 'tf') return it.a ? 'O' : 'X';
+  if (it.type === 'text') return it.show || it.a[0];
+  return it.a[0];
+}
+
+/* ---------- start ---------- */
+function renderStart() {
+  $('#tabs').classList.add('hide'); $('#foot').classList.add('hide'); $('#timer').classList.add('hide');
+  const n = ALLQ.length;
+  $('#view').innerHTML = `
+  <div class="card hero">
+    <h1>Ôn tập tổng hợp Bài 9</h1>
+    <p class="lead">Trọng tâm bài 9 <span class="zh">那個城市好漂亮</span>, kèm ôn lại ngữ pháp bài 1–8. Phần nghe dùng file âm thanh của sách bài tập <span class="zh">作業本</span>.</p>
+    <div class="chips">${SECTIONS.map(s => `<span class="chip">${s.title} · ${s.items.length}</span>`).join('')}<span class="chip">Viết đoạn văn</span></div>
+  </div>
+  <div class="card">
+    <h3>Thông tin học viên</h3>
+    <div class="grid2">
+      <div class="field"><label for="nm">Họ và tên</label><input id="nm" placeholder="Ví dụ: Nguyễn Thị Lan" value="${esc(st.name)}"></div>
+      <div class="field"><label for="cl">Lớp / nhóm</label><input id="cl" placeholder="Ví dụ: Đương Đại 2 – tối thứ 3" value="${esc(st.cls)}"></div>
+    </div>
+    <h3 style="margin-top:6px">Trước khi làm bài</h3>
+    <ul class="rules">
+      <li>Tổng cộng ${n} câu chấm điểm và 1 đoạn văn ngắn. Thời gian gợi ý: 50 phút.</li>
+      <li>Mỗi đoạn nghe chỉ được phát <b>tối đa 3 lần</b>. Hãy đọc trước câu hỏi rồi mới bấm nghe.</li>
+      <li>Không tra từ điển, không xem sách. Làm thật để cô biết em đang yếu chỗ nào.</li>
+      <li>Bài làm được lưu tự động trên máy. Lỡ tắt trang thì mở lại vẫn làm tiếp được.</li>
+      <li>Nộp bài xong, em sẽ thấy điểm, nhận xét và lời giải thích từng câu. Sau đó <b>gửi kết quả cho cô</b> theo hướng dẫn trên màn hình.</li>
+    </ul>
+    <div class="row" style="margin-top:18px"><button class="btn" id="go">${st.step >= 0 ? 'Làm tiếp' : 'Bắt đầu làm bài'}</button>
+    ${st.step >= 0 ? '<button class="btn ghost" id="reset">Làm lại từ đầu</button>' : ''}</div>
+  </div>`;
+  $('#go').onclick = () => {
+    const nm = $('#nm').value.trim(), cl = $('#cl').value.trim();
+    if (nm.length < 2) { toast('Em nhập họ tên trước nhé.'); $('#nm').focus(); return; }
+    st.name = nm; st.cls = cl; if (!st.start) st.start = Date.now(); if (st.step < 0) st.step = 0; save(); go(st.step);
+  };
+  const r = $('#reset'); if (r) r.onclick = () => confirmBox('Xóa toàn bộ bài đang làm và bắt đầu lại?', 'Làm lại', () => { localStorage.removeItem(LS); location.reload(); });
+}
+
+/* ---------- quiz ---------- */
+let tick;
+function startTimer() { $('#timer').classList.remove('hide'); clearInterval(tick); const u = () => $('#timer').textContent = fmt(Date.now() - st.start); u(); tick = setInterval(u, 1000); }
+function renderTabs() {
+  $('#tabs').classList.remove('hide');
+  $('#tabsIn').innerHTML = STEPS.map((id, i) => {
+    if (id === 'write') return `<button data-i="${i}" class="${st.step === i ? 'on' : ''} ${st.writing.trim() ? 'full' : ''}">Viết<small>${st.writing.trim() ? '✓' : ''}</small></button>`;
+    const s = SECTIONS[i], d = s.items.filter(answered).length;
+    return `<button data-i="${i}" class="${st.step === i ? 'on' : ''} ${d === s.items.length ? 'full' : ''}">${s.title}<small>${d}/${s.items.length}</small></button>`;
+  }).join('');
+  $('#tabsIn').querySelectorAll('button').forEach(b => b.onclick = () => go(+b.dataset.i));
+  const on = $('#tabsIn .on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+function updProg() {
+  const d = ALLQ.filter(answered).length;
+  $('#progBar').style.width = (100 * d / ALLQ.length) + '%';
+  $('#progText').textContent = `${d}/${ALLQ.length} câu`;
+  renderTabs();
+}
+function go(i) {
+  stopAudio();
+  st.step = i; save(); startTimer();
+  $('#foot').classList.remove('hide');
+  if (STEPS[i] === 'write') renderWrite(); else renderSection(SECTIONS[i]);
+  $('#prevBtn').disabled = i === 0;
+  $('#nextBtn').textContent = i === STEPS.length - 1 ? 'Nộp bài' : 'Tiếp ›';
+  $('#prevBtn').onclick = () => go(i - 1);
+  $('#nextBtn').onclick = () => i === STEPS.length - 1 ? askSubmit() : go(i + 1);
+  updProg(); window.scrollTo(0, 0);
+}
+function qHTML(it, n) {
+  const v = st.ans[it.id]; let body = '';
+  const zhQ = /[一-鿿]/.test(it.q) && !/[ạảãáàâấầẩẫậăắằẳẵặđẹẻẽéèêếềểễệịỉĩíìọỏõóòôốồổỗộơớờởỡợụủũúùưứừửữựỵỷỹýỳ]/i.test(it.q);
+  if (it.type === 'mcq') body = `<div class="opts ${it.opts.every(o => o.length <= 8) ? 'two' : ''}">${it.opts.map((o, k) => `<button class="opt ${v === k ? 'sel' : ''}" data-k="${k}"><span class="k">${L[k]}</span><span class="v zh">${esc(o)}</span></button>`).join('')}</div>`;
+  if (it.type === 'tf') body = `<div class="tf">${[true, false].map(b => `<button class="opt ${v === b ? 'sel' : ''}" data-b="${b}">${b ? 'O' : 'X'}</button>`).join('')}</div>`;
+  if (it.type === 'text') body = `<input class="tinput" data-t="1" value="${esc(v || '')}" placeholder="Gõ chữ Hán…" autocomplete="off"><div class="hint">Chỉ gõ phần còn thiếu, không cần dấu câu.</div>`;
+  if (it.type === 'order') {
+    const seq = Array.isArray(v) ? v : [];
+    const ord = st.order[it.id] || (st.order[it.id] = shuffle(it.tokens.map((_, k) => k)));
+    body = `<div class="built">${seq.map((k, j) => `<button class="tok" data-rm="${j}">${esc(it.tokens[k])}</button>`).join('') || '<span class="hint" style="margin:6px">Bấm các thẻ bên dưới theo thứ tự. Bấm lại thẻ ở đây để bỏ.</span>'}</div>
+      <div class="tokens">${ord.map(k => `<button class="tok ${seq.includes(k) ? 'used' : ''}" data-add="${k}">${esc(it.tokens[k])}</button>`).join('')}</div>`;
+  }
+  return `<div class="card q ${answered(it) ? 'done' : ''}" id="${it.id}"><div class="qn"><div class="num">${n}</div><div class="qbody">
+    <div class="tag">${esc(it.tag || '')}</div><div class="qt ${zhQ ? 'zh' : ''}">${esc(it.q)}</div>${body}</div></div></div>`;
+}
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function audioHTML(p) {
+  const used = st.plays[p.audio] || 0, left = 3 - used;
+  return `<div class="audio" data-au="${p.audio}"><button class="play" ${left <= 0 ? 'disabled' : ''} aria-label="Phát">${playIco}</button>
+    <div class="abar"><i></i></div><div class="alab">Đoạn ${p.audio}<br>Còn <b>${left}</b>/3 lượt nghe</div></div>`;
+}
+const playIco = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
+const stopIco = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>';
+function renderSection(s) {
+  let n = 0, h = `<div class="secHead"><div><h2>${s.title}</h2><p class="lead">${s.intro || ''}</p></div><div class="cnt">${s.items.length} câu</div></div>`;
+  if (s.passage) h += `<div class="passage"><h3>${esc(s.passage.title)}</h3>${s.passage.text.map(t => `<p>${esc(t)}</p>`).join('')}</div>`;
+  s.parts.forEach(p => {
+    if (p.title) h += `<div class="part"><h3>${p.title}</h3>${p.instr ? `<p>${p.instr}</p>` : ''}</div>`;
+    if (p.audio) h += audioHTML(p);
+    h += p.items.map(it => qHTML(it, ++n)).join('');
+  });
+  $('#view').innerHTML = h;
+  bindQs(s);
+  $('#view').querySelectorAll('.audio').forEach(bindAudio);
+}
+function bindQs(s) {
+  s.items.forEach(it => {
+    const el = document.getElementById(it.id);
+    const rer = () => { const n = el.querySelector('.num').textContent; el.outerHTML = qHTML(it, n); bindQs({ items: [it] }); updProg(); };
+    el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { st.ans[it.id] = +b.dataset.k; save(); rer(); });
+    el.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { st.ans[it.id] = b.dataset.b === 'true'; save(); rer(); });
+    const ti = el.querySelector('[data-t]');
+    if (ti) { ti.oninput = () => { st.ans[it.id] = ti.value; save(); el.classList.toggle('done', answered(it)); updProg(); }; }
+    el.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { const a = st.ans[it.id] = Array.isArray(st.ans[it.id]) ? st.ans[it.id] : []; a.push(+b.dataset.add); save(); rer(); });
+    el.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { st.ans[it.id].splice(+b.dataset.rm, 1); save(); rer(); });
+  });
+}
+/* audio */
+let curAu = null;
+function stopAudio() { const p = $('#player'); p.pause(); p.ontimeupdate = p.onended = null; if (curAu) { curAu.querySelector('.play').innerHTML = playIco; curAu = null; } }
+function bindAudio(box) {
+  const key = box.dataset.au, btn = box.querySelector('.play'), bar = box.querySelector('.abar i'), lab = box.querySelector('.alab b');
+  btn.onclick = () => {
+    const p = $('#player');
+    if (curAu === box) { // stop = vẫn tính là đã dùng lượt
+      stopAudio(); bar.style.width = '0'; if ((st.plays[key] || 0) >= 3) btn.disabled = true; return;
+    }
+    if ((st.plays[key] || 0) >= 3) return;
+    stopAudio();
+    st.plays[key] = (st.plays[key] || 0) + 1; save(); lab.textContent = 3 - st.plays[key];
+    p.src = AUDIO[key]; p.currentTime = 0; p.play(); curAu = box; btn.innerHTML = stopIco;
+    p.ontimeupdate = () => { if (p.duration) bar.style.width = (100 * p.currentTime / p.duration) + '%'; };
+    p.onended = () => { bar.style.width = '100%'; stopAudio(); if (st.plays[key] >= 3) btn.disabled = true; };
+  };
+}
+/* writing */
+function renderWrite() {
+  $('#view').innerHTML = `<div class="secHead"><div><h2>${WRITING.title}</h2><p class="lead">${esc(WRITING.prompt)}</p></div></div>
+  <div class="card"><textarea id="wr" placeholder="Viết bằng chữ Hán…">${esc(st.writing)}</textarea>
+  <div class="row" style="justify-content:space-between;margin-top:8px"><span class="hint" id="wc"></span></div>
+  <div class="checks" id="wchk"></div>
+  <p class="hint">Phần này cô sẽ chấm riêng, không tính vào điểm tự động.</p></div>`;
+  const ta = $('#wr'), u = () => {
+    const t = ta.value, c = (t.match(/[一-鿿]/g) || []).length;
+    $('#wc').textContent = c + ' chữ Hán';
+    $('#wchk').innerHTML = WRITING.checks.map(k => `<span class="${k.re.test(t) ? 'on' : ''}">${k.label}</span>`).join('');
+  };
+  ta.oninput = () => { st.writing = ta.value; save(); u(); renderTabs(); }; u();
+}
+/* submit */
+function confirmBox(msg, ok, fn) {
+  $('#modalIn').innerHTML = `<p style="margin-top:0">${msg}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mC">Quay lại</button><button class="btn" id="mO">${ok}</button></div>`;
+  $('#modal').classList.add('on'); $('#mC').onclick = () => $('#modal').classList.remove('on'); $('#mO').onclick = () => { $('#modal').classList.remove('on'); fn(); };
+}
+function askSubmit() {
+  const miss = ALLQ.filter(it => !answered(it)).length;
+  const w = (st.writing.match(/[一-鿿]/g) || []).length;
+  let m = '<b>Nộp bài?</b><br>Sau khi nộp sẽ không sửa được nữa.';
+  if (miss) m += `<br><br>Em còn <b>${miss} câu</b> chưa làm.`;
+  if (w < 50) m += `<br>Đoạn văn mới có ${w} chữ (yêu cầu khoảng 80–120 chữ).`;
+  confirmBox(m, 'Nộp bài', () => { stopAudio(); st.submitted = true; st.end = Date.now(); save(); renderResult(); });
+}
+
+/* ---------- result ---------- */
+function stats() {
+  const by = {}; SECTIONS.forEach(s => { by[s.skill] = by[s.skill] || { ok: 0, n: 0 }; s.items.forEach(it => { by[s.skill].n++; if (isRight(it)) by[s.skill].ok++; }); });
+  const ok = ALLQ.filter(isRight).length;
+  return { by, ok, n: ALLQ.length, pct: Math.round(100 * ok / ALLQ.length) };
+}
+function band(p) {
+  if (p >= 90) return ['Xuất sắc', '#2f7d4f', '#e7f3ec'];
+  if (p >= 75) return ['Tốt', '#2f6f8f', '#e6f1f6'];
+  if (p >= 60) return ['Đạt', '#a66a00', '#fbf1de'];
+  if (p >= 40) return ['Cần cố gắng', '#b4572f', '#fbeee6'];
+  return ['Chưa đạt', '#b4372f', '#fbeceb'];
+}
+const SKILL_NOTE = {
+  'Nghe': ['Nghe hiểu tốt, bắt được cả ý ngầm trong hội thoại.', 'Nghe được ý chính nhưng còn sót chi tiết. Nên nghe lại bài khóa 09-01, 09-03 mỗi ngày và chép chính tả.', 'Nghe còn yếu. Cần luyện nghe chép chính tả từng câu, chú ý các cụm 買不起, 看得見, 比起來.'],
+  'Từ vựng': ['Nắm chắc từ vựng bài 9, phân biệt tốt các từ dễ nhầm.', 'Từ vựng tương đối ổn, còn nhầm vài cặp từ gần nghĩa (熱情 / 熱鬧, 擠 / 寬, 層 / 樓).', 'Từ vựng bài 9 chưa thuộc. Cần học lại 42 từ mới và đặt câu với mỗi từ.'],
+  'Ngữ pháp': ['Ngữ pháp bài 9 vững, dùng đúng cả bổ ngữ kết quả lẫn bổ ngữ khả năng.', 'Hiểu ngữ pháp nhưng còn sai ở chi tiết, nhất là khi kết hợp với câu so sánh hoặc phủ định.', 'Ngữ pháp bài 9 chưa chắc. Cần ôn lại V好, V到, V得起 và các cấu trúc so sánh.'],
+  'Ôn bài cũ': ['Kiến thức bài 1–8 vẫn nhớ tốt.', 'Kiến thức cũ còn nhớ phần lớn, một số điểm đã bắt đầu quên.', 'Đã quên nhiều kiến thức bài 1–8. Nên ôn lại phần tổng kết ngữ pháp của từng bài.'],
+  'Đọc hiểu': ['Đọc hiểu tốt, nắm được cả thông tin chi tiết và ý suy luận.', 'Đọc được ý chính nhưng còn vội, chưa đối chiếu kỹ chi tiết trong bài.', 'Đọc hiểu còn yếu. Nên đọc chậm từng câu, gạch chân từ khóa trước khi trả lời.'],
+};
+function assess(S) {
+  const [g] = band(S.pct), lines = [];
+  Object.entries(S.by).forEach(([k, v]) => { const p = Math.round(100 * v.ok / v.n); lines.push({ k, p, t: SKILL_NOTE[k][p >= 80 ? 0 : p >= 55 ? 1 : 2] }); });
+  const weakTags = {}; ALLQ.forEach(it => { if (!isRight(it) && (it.sec === 'gram9' || it.sec === 'old')) weakTags[it.tag] = (weakTags[it.tag] || 0) + 1; });
+  const weak = Object.entries(weakTags).sort((a, b) => b[1] - a[1]).slice(0, 5).map(x => x[0]);
+  const best = lines.slice().sort((a, b) => b.p - a.p)[0], worst = lines.slice().sort((a, b) => a.p - b.p)[0];
+  let sum;
+  if (S.pct >= 90) sum = 'Kết quả rất tốt. Em đã nắm vững trọng tâm bài 9 và vẫn nhớ kiến thức cũ, có thể chuyển sang bài 10.';
+  else if (S.pct >= 75) sum = `Kết quả tốt. Điểm mạnh nhất là ${best.k.toLowerCase()}; cần chú ý thêm phần ${worst.k.toLowerCase()} trước khi học bài mới.`;
+  else if (S.pct >= 60) sum = `Em đã đạt yêu cầu nhưng chưa chắc. Phần ${worst.k.toLowerCase()} kéo điểm xuống nhiều nhất, nên ôn lại trước buổi học tới.`;
+  else if (S.pct >= 40) sum = `Em mới nắm được một phần bài 9. Cần ôn lại kỹ, đặc biệt là ${worst.k.toLowerCase()}, rồi làm lại bài ôn tập này.`;
+  else sum = 'Kết quả chưa đạt. Em nên học lại bài 9 (từ vựng và ngữ pháp) rồi làm lại bài ôn tập này. Có chỗ nào chưa hiểu thì hỏi cô nhé.';
+  const used = Object.values(st.plays).reduce((a, b) => a + b, 0);
+  return { g, sum, lines, weak, used };
+}
+function ringSVG(p, col) { const r = 64, c = 2 * Math.PI * r; return `<svg width="150" height="150"><circle cx="75" cy="75" r="${r}" fill="none" stroke="#eceef1" stroke-width="12"/><circle cx="75" cy="75" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c * p / 100} ${c}"/></svg>`; }
+function verCode(S) { const s = st.name + '|' + S.ok + '|' + S.n + '|' + ALLQ.map(it => isRight(it) ? 1 : 0).join('') + '|' + st.end; let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36).toUpperCase().padStart(7, '0').slice(-7); }
+function reportText(S, A) {
+  const d = new Date(st.end), dt = d.toLocaleDateString('vi-VN') + ' ' + d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+  let t = `KẾT QUẢ ÔN TẬP BÀI 9 – ĐƯƠNG ĐẠI 2\nHọc viên: ${st.name}${st.cls ? '\nLớp: ' + st.cls : ''}\nNộp lúc: ${dt} · Thời gian làm: ${fmt(st.end - st.start)}\n`;
+  t += `Điểm: ${S.ok}/${S.n} (${S.pct}%) – ${A.g}\n\nTheo kỹ năng:\n`;
+  Object.entries(S.by).forEach(([k, v]) => t += `• ${k}: ${v.ok}/${v.n} (${Math.round(100 * v.ok / v.n)}%)\n`);
+  t += `\nNhận xét: ${A.sum}\n`;
+  if (A.weak.length) t += `Điểm cần ôn: ${A.weak.join('; ')}\n`;
+  t += `Lượt nghe đã dùng: ${A.used}/${LISTEN.parts.filter(p => p.audio).length * 3}\n`;
+  const wrong = ALLQ.filter(it => !isRight(it));
+  if (wrong.length) {
+    t += `\nCâu sai (${wrong.length}):\n`;
+    SECTIONS.forEach(s => s.items.forEach((it, i) => { if (!isRight(it)) t += `- ${s.title} câu ${i + 1}: em trả lời «${shownAns(it, st.ans[it.id])}» → đúng «${rightAns(it)}»\n`; }));
+  }
+  const wc = (st.writing.match(/[一-鿿]/g) || []).length;
+  t += `\nĐoạn văn (${wc} chữ; cấu trúc đã dùng: ${WRITING.checks.filter(k => k.re.test(st.writing)).map(k => k.label).join(', ') || 'chưa có'}):\n${st.writing.trim() || '(không viết)'}\n`;
+  t += `\nMã xác nhận: ${verCode(S)}`;
+  return t;
+}
+let rvFilter = 'bad';
+function renderResult() {
+  clearInterval(tick); $('#timer').classList.add('hide'); $('#tabs').classList.add('hide'); $('#foot').classList.add('hide');
+  const S = stats(), A = assess(S), [g, col, soft] = band(S.pct);
+  $('#view').innerHTML = `
+  <div class="card"><div class="scoreTop">
+    <div class="ring">${ringSVG(S.pct, col)}<div class="c"><div><b>${S.pct}%</b><br><span>${S.ok}/${S.n} câu đúng</span></div></div></div>
+    <div style="flex:1;min-width:240px">
+      <span class="grade" style="color:${col};background:${soft}">${g}</span>
+      <h2 style="margin:4px 0">${esc(st.name)}</h2>
+      <p class="lead">${esc(st.cls || '')}${st.cls ? ' · ' : ''}Thời gian làm bài: ${fmt(st.end - st.start)}</p>
+    </div></div>
+    <div class="bars" style="margin-top:20px">${A.lines.map(l => { const c = band(l.p)[1]; return `<div class="bar"><div class="lab"><span>${l.k}</span><b style="color:${c}">${l.p}%</b></div><div class="tr"><i style="width:${l.p}%;background:${c}"></i></div></div>`; }).join('')}</div>
+  </div>
+  <div class="card assess"><h3 style="margin-top:0">Nhận xét</h3><p>${A.sum}</p>
+    <ul>${A.lines.map(l => `<li><b>${l.k}:</b> ${l.t}</li>`).join('')}</ul>
+    ${A.weak.length ? `<h3>Những điểm cần ôn lại</h3><div class="chips" style="margin-top:4px">${A.weak.map(w => `<span class="chip">${esc(w)}</span>`).join('')}</div>` : ''}
+  </div>
+  <div class="card send"><h3 style="margin-top:0">Gửi kết quả cho cô</h3>
+    <ol><li>Bấm <b>Sao chép kết quả</b>.</li><li>Mở Zalo / Messenger, dán vào tin nhắn gửi cô.</li><li>Hoặc bấm <b>Tải ảnh kết quả</b> rồi gửi ảnh đó cho cô.</li></ol>
+    <div class="row"><button class="btn" id="cp">Sao chép kết quả</button><button class="btn ghost" id="img">Tải ảnh kết quả</button><button class="btn ghost" id="txt">Tải file .txt</button></div>
+    <p class="hint">Mã xác nhận: <b>${verCode(S)}</b>. Cô dùng mã này để đối chiếu, em không cần làm gì thêm.</p>
+  </div>
+  <div class="secHead" style="margin-top:28px"><div><h2>Xem lại bài làm</h2><p class="lead">Đọc kỹ phần giải thích ở những câu sai.</p></div></div>
+  <div class="filter"><button data-f="bad">Câu sai (${S.n - S.ok})</button><button data-f="all">Tất cả (${S.n})</button></div>
+  <div class="review" id="rv"></div>
+  <div class="row" style="justify-content:center;margin-top:20px"><button class="btn ghost" id="again">Làm lại bài ôn tập</button></div>`;
+  const rep = reportText(S, A);
+  $('#cp').onclick = () => copy(rep);
+  $('#txt').onclick = () => dl(new Blob(['﻿' + rep], { type: 'text/plain;charset=utf-8' }), `KetQua_Bai9_${slug(st.name)}.txt`);
+  $('#img').onclick = () => drawImg(S, A);
+  $('#again').onclick = () => confirmBox('Làm lại sẽ xóa kết quả hiện tại trên máy. Em đã gửi kết quả cho cô chưa?', 'Làm lại', () => { localStorage.removeItem(LS); location.reload(); });
+  document.querySelectorAll('.filter button').forEach(b => b.onclick = () => { rvFilter = b.dataset.f; renderReview(); });
+  renderReview(); window.scrollTo(0, 0);
+}
+function renderReview() {
+  document.querySelectorAll('.filter button').forEach(b => b.classList.toggle('on', b.dataset.f === rvFilter));
+  let h = '';
+  SECTIONS.forEach(s => {
+    const its = s.items.filter(it => rvFilter === 'all' || !isRight(it)); if (!its.length) return;
+    h += `<div class="part"><h3>${s.title}</h3></div>`;
+    if (s.passage && rvFilter) h += `<details class="card" style="padding:14px 18px"><summary>Xem lại bài đọc</summary>${s.passage.text.map(t => `<p class="script">${esc(t)}</p>`).join('')}</details>`;
+    s.parts.forEach(p => {
+      const pit = p.items.filter(it => its.includes(it)); if (!pit.length) return;
+      if (p.title && s.parts.length > 1) h += `<div class="hint" style="margin:10px 2px 6px"><b>${p.title}</b></div>`;
+      if (p.script) h += `<details class="card" style="padding:14px 18px"><summary>Xem lời đoạn nghe ${p.audio}</summary><div class="script">${p.script.map(esc).join('<br>')}</div></details>`;
+      pit.forEach(it => {
+        const ok = isRight(it), v = st.ans[it.id], idx = s.items.indexOf(it) + 1;
+        let opts = '';
+        if (it.type === 'mcq') opts = `<div class="opts ${it.opts.every(o => o.length <= 8) ? 'two' : ''}">${it.opts.map((o, k) => `<div class="opt ${k === it.a ? 'okk' : v === k ? 'badd' : ''}"><span class="k">${L[k]}</span><span class="v zh">${esc(o)}</span></div>`).join('')}</div>`;
+        h += `<div class="card q ${ok ? 'r-ok' : 'r-bad'}"><div class="qn"><div class="num">${idx}</div><div class="qbody">
+          <div class="tag">${esc(it.tag)}</div><div class="qt zh">${esc(it.q)}</div>${opts}
+          <div class="ans">${it.type !== 'mcq' ? `<div class="you ${ok ? 'ok' : ''}">Em trả lời: <span class="zh">${esc(shownAns(it, v))}</span></div>` : ''}
+          ${!ok && it.type !== 'mcq' ? `<div class="right">Đáp án: <span class="zh">${esc(rightAns(it))}</span></div>` : ''}
+          ${it.type === 'mcq' ? `<div class="${ok ? 'right' : 'you'}">${ok ? 'Đúng' : v === undefined ? 'Em bỏ trống câu này' : 'Em chọn ' + L[v] + ', đáp án đúng là ' + L[it.a]}</div>` : ''}</div>
+          <div class="exp"><b>${ok ? 'Ghi nhớ' : 'Vì sao sai?'}</b> ${esc(it.ex)}</div></div></div></div>`;
+      });
+    });
+  });
+  $('#rv').innerHTML = h || '<div class="card"><p class="lead">Em không sai câu nào. Xuất sắc!</p></div>';
+}
+const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^\w]+/g, '_');
+function dl(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+function copy(t) {
+  const done = () => toast('Đã sao chép. Dán vào tin nhắn gửi cô nhé.');
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fb); else fb();
+  function fb() { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = 0; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { toast('Không sao chép được, em dùng nút tải file nhé.'); } ta.remove(); }
+}
+function drawImg(S, A) {
+  const W = 1080, cv = document.createElement('canvas'), x = cv.getContext('2d');
+  const wrongs = ALLQ.filter(it => !isRight(it)).length;
+  const H = 1800; cv.width = W; cv.height = H;
+  const F = '"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif';
+  x.fillStyle = '#f6f4ef'; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#8c2f39'; x.fillRect(0, 0, W, 170);
+  x.fillStyle = '#fff'; x.font = `700 44px ${F}`; x.fillText('Kết quả ôn tập Bài 9', 60, 85);
+  x.font = `28px ${F}`; x.globalAlpha = .85; x.fillText('Đương Đại 2 · 那個城市好漂亮', 60, 132); x.globalAlpha = 1;
+  const [g, col] = band(S.pct);
+  x.fillStyle = '#fff'; round(x, 50, 210, W - 100, 330, 24); x.fill();
+  x.fillStyle = '#1f2a37'; x.font = `700 40px ${F}`; x.fillText(st.name, 90, 280);
+  x.fillStyle = '#4b5563'; x.font = `26px ${F}`; x.fillText((st.cls ? st.cls + ' · ' : '') + new Date(st.end).toLocaleDateString('vi-VN') + ' · ' + fmt(st.end - st.start), 90, 325);
+  x.fillStyle = col; x.font = `700 120px ${F}`; x.fillText(S.pct + '%', 90, 470);
+  x.font = `700 34px ${F}`; x.fillText(g, 420, 420); x.fillStyle = '#4b5563'; x.font = `28px ${F}`; x.fillText(`${S.ok}/${S.n} câu đúng · ${wrongs} câu sai`, 420, 470);
+  x.fillStyle = '#fff'; round(x, 50, 570, W - 100, 60 + 70 * Object.keys(S.by).length, 24); x.fill();
+  let y = 630; Object.entries(S.by).forEach(([k, v]) => {
+    const p = Math.round(100 * v.ok / v.n), c = band(p)[1];
+    x.fillStyle = '#1f2a37'; x.font = `28px ${F}`; x.fillText(k, 90, y);
+    x.fillStyle = c; x.font = `700 28px ${F}`; x.textAlign = 'right'; x.fillText(`${v.ok}/${v.n}`, W - 90, y); x.textAlign = 'left';
+    x.fillStyle = '#eceef1'; round(x, 330, y - 20, 560, 16, 8); x.fill(); x.fillStyle = c; round(x, 330, y - 20, Math.max(16, 560 * p / 100), 16, 8); x.fill();
+    y += 70;
+  });
+  x.fillStyle = '#1f2a37'; x.font = `700 28px ${F}`; x.fillText('Nhận xét', 60, y + 30);
+  x.fillStyle = '#4b5563'; x.font = `26px ${F}`; y = wrap(x, A.sum, 60, y + 72, W - 120, 38);
+  if (A.weak.length) { x.fillStyle = '#1f2a37'; x.font = `700 28px ${F}`; x.fillText('Cần ôn lại', 60, y + 60); x.fillStyle = '#4b5563'; x.font = `26px "Noto Sans TC","Microsoft JhengHei",${F}`; y = wrap(x, A.weak.join(';  '), 60, y + 102, W - 120, 38); }
+  const wl = []; SECTIONS.forEach(s => { const n = s.items.map((it, i) => isRight(it) ? 0 : i + 1).filter(Boolean); if (n.length) wl.push(s.title + ': ' + n.join(', ')); });
+  if (wl.length) { x.fillStyle = '#1f2a37'; x.font = `700 28px ${F}`; x.fillText('Câu sai', 60, y + 60); x.fillStyle = '#4b5563'; x.font = `24px ${F}`; y += 100; wl.forEach(l => { y = wrap(x, l, 60, y, W - 120, 34) + 38; }); y -= 38; }
+  const fh = y + 90; x.fillStyle = '#8a94a3'; x.font = `22px ${F}`; x.fillText('Mã xác nhận: ' + verCode(S) + '  ·  Thời gian làm: ' + fmt(st.end - st.start), 60, fh - 34);
+  const c2 = document.createElement('canvas'); c2.width = W; c2.height = fh; c2.getContext('2d').drawImage(cv, 0, 0);
+  c2.toBlob(b => dl(b, `KetQua_Bai9_${slug(st.name)}.png`), 'image/png');
+}
+function round(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+function wrap(x, t, a, b, w, lh) { const words = t.split(' '); let line = ''; for (const wd of words) { const tt = line ? line + ' ' + wd : wd; if (x.measureText(tt).width > w && line) { x.fillText(line, a, b); line = wd; b += lh; } else line = tt; } x.fillText(line, a, b); return b; }
+
+if (st.submitted) renderResult(); else renderStart();
+</script>
+</body>
+</html>
