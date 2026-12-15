@@ -92,7 +92,10 @@ ul.rules li{margin:3px 0}
 .play{width:44px;height:44px;border-radius:50%;border:0;background:var(--brand);color:#fff;display:grid;place-items:center;flex:none}
 .play:disabled{background:#c9c9c9}
 .play svg{width:18px;height:18px}
-.abar{flex:1;height:6px;border-radius:9px;background:#e9e4da;overflow:hidden}
+.back{border:1px solid #e2d7c3;background:#fff;border-radius:8px;padding:5px 8px;font-size:13px;color:var(--ink2);flex:none}
+.back:disabled{opacity:.4;cursor:default}
+.atime{font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums;min-width:74px;flex:none}
+.abar{cursor:pointer;height:8px!important;flex:1;height:6px;border-radius:9px;background:#e9e4da;overflow:hidden}
 .abar i{display:block;height:100%;width:0;background:var(--gold)}
 .alab{font-size:13px;color:var(--ink2);min-width:110px;text-align:right}
 .alab b{color:var(--brand)}
@@ -154,6 +157,8 @@ details summary{cursor:pointer;color:var(--brand);font-size:14px}
   .q{padding:16px 14px}
   h1{font-size:22px}
   .alab{min-width:0}
+  .audio{flex-wrap:wrap}
+  .audio .abar{order:5;flex-basis:100%}
   .ttl span{display:none}
   .ttl b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56vw}
 }
@@ -183,7 +188,7 @@ details summary{cursor:pointer;color:var(--brand);font-size:14px}
 // Phần nghe — file âm thanh sách bài tập 當代中文課程2 作業本, bài 9
 const LISTEN = {
   id: 'listen', title: 'Nghe', skill: 'Nghe',
-  intro: 'Đọc câu hỏi trước, sau đó bấm nút phát. Mỗi đoạn chỉ nghe được tối đa 3 lần, dừng giữa chừng vẫn tính là một lượt.',
+  intro: 'Đọc câu hỏi trước rồi bấm nghe. Mỗi đoạn được nghe 5 lần. Tạm dừng, lùi 5 giây hay tua trên thanh đều không mất lượt, chỉ khi nghe lại từ đầu mới tính thêm một lượt.',
   parts: [
     { audio: '09-1', title: 'I. Nghe và điền', instr: 'Nghe 5 câu, gõ phần còn thiếu bằng chữ Hán (phồn thể hay giản thể đều được).',
       script: ['一、我忘不了第一次潛水的經驗。', '二、台北的生活費高，環境也比較擠。', '三、沒想到那個城市的建築這麼有特色。', '四、乾淨的海裡看得見各種顏色的魚，美極了。', '五、跟北部人比起來，南部人比較熱情。'],
@@ -448,7 +453,7 @@ function renderStart() {
     <h3 style="margin-top:6px">Trước khi làm bài</h3>
     <ul class="rules">
       <li>Tổng cộng ${n} câu chấm điểm và 1 đoạn văn ngắn. Thời gian gợi ý: 50 phút.</li>
-      <li>Mỗi đoạn nghe chỉ được phát <b>tối đa 3 lần</b>. Hãy đọc trước câu hỏi rồi mới bấm nghe.</li>
+      <li>Mỗi đoạn nghe được phát <b>tối đa 5 lần</b>. Em có thể tạm dừng, lùi lại 5 giây hoặc bấm vào thanh để tua, mấy thao tác này không tính thêm lượt.</li>
       <li>Không tra từ điển, không xem sách. Làm thật để cô biết em đang yếu chỗ nào.</li>
       <li>Bài làm được lưu tự động trên máy. Lỡ tắt trang thì mở lại vẫn làm tiếp được.</li>
       <li>Nộp bài xong, em sẽ thấy điểm, nhận xét và lời giải thích từng câu. Sau đó <b>gửi kết quả cho cô</b> theo hướng dẫn trên màn hình.</li>
@@ -510,10 +515,15 @@ function qHTML(it, n) {
     <div class="tag">${esc(it.tag || '')}</div><div class="qt ${zhQ ? 'zh' : ''}">${esc(it.q)}</div>${body}</div></div></div>`;
 }
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const MAXP = 5;
+const pos = {}; // vị trí đang nghe dở của từng đoạn (giây)
+const mmss = t => { t = Math.floor(t || 0); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
 function audioHTML(p) {
-  const used = st.plays[p.audio] || 0, left = 3 - used;
-  return `<div class="audio" data-au="${p.audio}"><button class="play" ${left <= 0 ? 'disabled' : ''} aria-label="Phát">${playIco}</button>
-    <div class="abar"><i></i></div><div class="alab">Đoạn ${p.audio}<br>Còn <b>${left}</b>/3 lượt nghe</div></div>`;
+  const used = st.plays[p.audio] || 0, left = MAXP - used, mid = pos[p.audio] > 0;
+  return `<div class="audio" data-au="${p.audio}"><button class="play" ${left <= 0 && !mid ? 'disabled' : ''} aria-label="Phát / tạm dừng">${playIco}</button>
+    <button class="back" title="Lùi 5 giây" ${mid ? '' : 'disabled'}>↺ 5s</button>
+    <div class="abar" title="Bấm vào thanh để tua"><i></i></div><span class="atime">${mid ? mmss(pos[p.audio]) : '0:00'}</span>
+    <div class="alab">Đoạn ${p.audio}<br>Còn <b>${left}</b>/${MAXP} lượt nghe</div></div>`;
 }
 const playIco = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
 const stopIco = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>';
@@ -541,23 +551,47 @@ function bindQs(s) {
     el.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { st.ans[it.id].splice(+b.dataset.rm, 1); save(); rer(); });
   });
 }
-/* audio */
-let curAu = null;
-function stopAudio() { const p = $('#player'); p.pause(); p.ontimeupdate = p.onended = null; if (curAu) { curAu.querySelector('.play').innerHTML = playIco; curAu = null; } }
+/* audio: tạm dừng, lùi, tua không mất lượt; chỉ tính lượt khi nghe từ đầu */
+let curKey = null;
+function stopAudio() {
+  const p = $('#player');
+  if (curKey && !p.paused) pos[curKey] = p.currentTime;
+  p.pause(); p.ontimeupdate = p.onended = null; curKey = null;
+  document.querySelectorAll('.audio .play').forEach(b => b.innerHTML = playIco);
+}
 function bindAudio(box) {
-  const key = box.dataset.au, btn = box.querySelector('.play'), bar = box.querySelector('.abar i'), lab = box.querySelector('.alab b');
-  btn.onclick = () => {
-    const p = $('#player');
-    if (curAu === box) { // stop = vẫn tính là đã dùng lượt
-      stopAudio(); bar.style.width = '0'; if ((st.plays[key] || 0) >= 3) btn.disabled = true; return;
-    }
-    if ((st.plays[key] || 0) >= 3) return;
+  const key = box.dataset.au, btn = box.querySelector('.play'), back = box.querySelector('.back'),
+    bar = box.querySelector('.abar'), fill = bar.querySelector('i'), tm = box.querySelector('.atime'), lab = box.querySelector('.alab b');
+  const p = $('#player');
+  const dur = () => (p.dataset.k === key && p.duration) ? p.duration : (box._dur || 0);
+  const paint = () => { const t = curKey === key ? p.currentTime : (pos[key] || 0), d = dur(); fill.style.width = d ? (100 * t / d) + '%' : '0'; tm.textContent = mmss(t) + (d ? ' / ' + mmss(d) : ''); back.disabled = !(t > 0); };
+  const refresh = () => { const left = MAXP - (st.plays[key] || 0); lab.textContent = left; btn.disabled = left <= 0 && !(pos[key] > 0) && curKey !== key; };
+  const seek = t => { const go2 = () => { p.currentTime = t; }; if (p.readyState >= 1) go2(); else p.addEventListener('loadedmetadata', go2, { once: true }); };
+  const start = () => {
+    const resume = pos[key] > 0;
+    if (!resume) { if ((st.plays[key] || 0) >= MAXP) return; st.plays[key] = (st.plays[key] || 0) + 1; save(); }
     stopAudio();
-    st.plays[key] = (st.plays[key] || 0) + 1; save(); lab.textContent = 3 - st.plays[key];
-    p.src = AUDIO[key]; p.currentTime = 0; p.play(); curAu = box; btn.innerHTML = stopIco;
-    p.ontimeupdate = () => { if (p.duration) bar.style.width = (100 * p.currentTime / p.duration) + '%'; };
-    p.onended = () => { bar.style.width = '100%'; stopAudio(); if (st.plays[key] >= 3) btn.disabled = true; };
+    if (p.dataset.k !== key) { p.src = AUDIO[key]; p.dataset.k = key; p.load(); }
+    const want = pos[key] || 0; if (Math.abs(p.currentTime - want) > 0.3) seek(want); p.play(); curKey = key; btn.innerHTML = stopIco;
+    p.ontimeupdate = () => { box._dur = p.duration || box._dur; pos[key] = p.currentTime; paint(); };
+    p.onended = () => { pos[key] = 0; curKey = null; p.ontimeupdate = p.onended = null; btn.innerHTML = playIco; fill.style.width = '100%'; tm.textContent = mmss(dur()) + ' / ' + mmss(dur()); back.disabled = true; refresh(); };
+    refresh();
   };
+  btn.onclick = () => {
+    if (curKey === key && !p.paused) { pos[key] = p.currentTime; p.pause(); btn.innerHTML = playIco; paint(); refresh(); return; }
+    start();
+  };
+  back.onclick = () => {
+    const t = Math.max(0.01, (curKey === key ? p.currentTime : (pos[key] || 0)) - 5);
+    pos[key] = t; if (curKey === key) seek(t); paint();
+  };
+  bar.onclick = e => {
+    const d = dur(); if (!d) { toast('Bấm nghe trước rồi mới tua được nhé.'); return; }
+    if (!(curKey === key || pos[key] > 0)) { toast('Bấm nghe trước rồi mới tua được nhé.'); return; }
+    const r = bar.getBoundingClientRect(), t = Math.max(0.01, Math.min(d - 0.2, d * (e.clientX - r.left) / r.width));
+    pos[key] = t; if (curKey === key) seek(t); paint();
+  };
+  paint(); refresh();
 }
 /* writing */
 function renderWrite() {
@@ -631,7 +665,7 @@ function reportText(S, A) {
   Object.entries(S.by).forEach(([k, v]) => t += `• ${k}: ${v.ok}/${v.n} (${Math.round(100 * v.ok / v.n)}%)\n`);
   t += `\nNhận xét: ${A.sum}\n`;
   if (A.weak.length) t += `Điểm cần ôn: ${A.weak.join('; ')}\n`;
-  t += `Lượt nghe đã dùng: ${A.used}/${LISTEN.parts.filter(p => p.audio).length * 3}\n`;
+  t += `Lượt nghe đã dùng: ${A.used}/${LISTEN.parts.filter(p => p.audio).length * MAXP}\n`;
   const wrong = ALLQ.filter(it => !isRight(it));
   if (wrong.length) {
     t += `\nCâu sai (${wrong.length}):\n`;
